@@ -81,7 +81,7 @@ class TestQualityControlDocument(unittest.TestCase):
         """The shared standard grouping is applied."""
         document = qc.build_quality_control(self._metrics())
         self.assertIsInstance(document, QualityControl)
-        self.assertEqual(document.default_grouping, ["evaluation"])
+        self.assertEqual(document.default_grouping, ["type", "evaluation"])
 
     def test_write_and_round_trip(self) -> None:
         """The written file validates back into a core v2 QualityControl."""
